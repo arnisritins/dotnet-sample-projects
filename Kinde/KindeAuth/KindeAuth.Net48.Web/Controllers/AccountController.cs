@@ -22,7 +22,7 @@ namespace KindeAuth.Net48.Web.Controllers
 
             var model = new UserModel
             {
-                UserID = identity?.FindFirst(ClaimTypes.NameIdentifier)?.Value,
+                Id = identity?.FindFirst(ClaimTypes.NameIdentifier)?.Value,
                 Name = identity?.FindFirst("name")?.Value,
                 Email = identity.FindFirst(ClaimTypes.Email)?.Value,
                 FirstName = identity.FindFirst(ClaimTypes.GivenName)?.Value,

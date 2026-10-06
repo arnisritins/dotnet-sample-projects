@@ -1,0 +1,23 @@
+﻿@using System.Security.Claims
+@using KindeAuth.Net48.Web.Controllers
+@{
+    ViewBag.Title = "Management";
+}
+
+<h1>Management</h1>
+<p>Welcome to the management page!</p>
+
+<p>Choose action:</p>
+
+<ul>
+    <li>
+        <a href="@Url.Action(nameof(UsersController.Create), "Users")">
+            Create User
+        </a>
+    </li>
+    <li>
+        <a href="@Url.Action(nameof(UsersController.Index), "Users")">
+            Users
+        </a>
+    </li>
+</ul>

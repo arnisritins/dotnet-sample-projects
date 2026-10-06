@@ -9,8 +9,14 @@ namespace KindeAuth.Net48.Web.Controllers
             return View();
         }
 
-        [Authorize(Roles = "portal")]
+        [Authorize]
         public ActionResult Secret()
+        {
+            return View();
+        }
+
+        [Authorize]
+        public ActionResult Manage()
         {
             return View();
         }

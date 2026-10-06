@@ -1,0 +1,22 @@
+﻿@using System.Security.Claims
+@model KindeAuth.Net48.Web.Models.CreateUserModel
+@{
+    ViewBag.Title = "Create User";
+}
+
+<h1>Create User</h1>
+
+<form method="post" action="">
+    <div>
+        <label>User Name:</label>
+        <br />
+        @Html.TextBoxFor(m => m.UserName)
+        @Html.ValidationMessageFor(m => m.UserName)
+    </div>
+
+    <br />
+
+    <button type="submit">
+        Save
+    </button>
+</form>

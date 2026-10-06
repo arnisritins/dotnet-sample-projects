@@ -1,4 +1,5 @@
-﻿@{
+﻿@using KindeAuth.Net48.Web.Controllers;
+@{
     var username = ((System.Security.Claims.ClaimsIdentity)User.Identity)
         .FindFirst("name")?
         .Value;
@@ -20,7 +21,9 @@
             <span>|</span>
             <a href="@Url.Action("Index", "Account")">Profile</a>
             <span>|</span>
-            <a href="@Url.Action("SignOut", "Account")">Sign Out</a>
+            <a href="@Url.Action("Manage", "Home")">Management</a>
+            <span>|</span>
+            <a href="@Url.Action(nameof(AccountController.SignOut), "Account")">Sign Out</a>
         }
         else
         {

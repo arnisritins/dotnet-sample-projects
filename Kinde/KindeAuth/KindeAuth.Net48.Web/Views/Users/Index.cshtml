@@ -1,0 +1,33 @@
+﻿@using System.Security.Claims
+@model List<KindeAuth.Net48.Web.Models.UserModel>
+@{
+    ViewBag.Title = "Users";
+}
+
+<h1>Users</h1>
+@if (Model.Count > 0)
+{
+    <table>
+        <tr>
+            <th>User ID</th>
+            <th>User Name</th>
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>Email</th>
+        </tr>
+        @foreach (var user in Model)
+        {
+            <tr>
+                <td>@user.Id</td>
+                <td>@user.Name</td>
+                <td>@user.FirstName</td>
+                <td>@user.LastName</td>
+                <td>@user.Email</td>
+            </tr>
+        }
+    </table>
+}
+else
+{
+    <p>No users found.</p>
+}
