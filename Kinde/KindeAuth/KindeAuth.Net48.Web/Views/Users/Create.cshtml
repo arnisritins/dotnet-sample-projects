@@ -7,16 +7,13 @@
 <h1>Create User</h1>
 
 <form method="post" action="">
-    <div>
-        <label>User Name:</label>
-        <br />
-        @Html.TextBoxFor(m => m.UserName)
-        @Html.ValidationMessageFor(m => m.UserName)
+    <div class="mb-3">
+        <label for="username" class="form-label">User Name</label>
+        @Html.TextBoxFor(m => m.UserName, new { @class = "form-control", @id = "username" })
+        @Html.ValidationMessageFor(m => m.UserName, null, new { @class = "text-danger" })
     </div>
 
-    <br />
-
-    <button type="submit">
+    <button type="submit" class="btn btn-dark">
         Save
     </button>
 </form>

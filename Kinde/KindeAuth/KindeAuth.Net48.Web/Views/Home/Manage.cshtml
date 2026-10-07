@@ -4,20 +4,20 @@
     ViewBag.Title = "Management";
 }
 
-<h1>Management</h1>
+<h2>Management</h2>
 <p>Welcome to the management page!</p>
 
-<p>Choose action:</p>
+<p>Choose your action:</p>
 
 <ul>
-    <li>
-        <a href="@Url.Action(nameof(UsersController.Create), "Users")">
-            Create User
+    <li class="nav-item">
+        <a href="@Url.Action(nameof(UsersController.Index), "Users")">
+            View Users
         </a>
     </li>
-    <li>
-        <a href="@Url.Action(nameof(UsersController.Index), "Users")">
-            Users
+    <li class="nav-item">
+        <a href="@Url.Action(nameof(UsersController.Create), "Users")">
+            Create User
         </a>
     </li>
 </ul>
