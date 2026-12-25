@@ -105,23 +105,16 @@ public class PictureProcessor : IPictureProcessor
         }
     }
 
-    // GetScaledDimensions rounds to the NEAREST supported scale, which can be smaller than
-    // requested. Take the smallest one that still covers the target.
     private static SKSizeI GetDecodeSize(SKCodec codec, int shortestSide)
     {
-        var full = new SKSizeI(codec.Info.Width, codec.Info.Height);
-        int required = Math.Min(shortestSide, Math.Min(full.Width, full.Height));
+        int shortestOriginal = Math.Min(codec.Info.Width, codec.Info.Height);
+        int required = Math.Min(shortestSide, shortestOriginal);
 
-        // JPEG supports n/8. WebP supports any scale. PNG always returns the full size.
-        for (int eighths = 1; eighths < 8; eighths++)
-        {
-            var size = codec.GetScaledDimensions(eighths / 8f);
+        int eighths = (int)Math.Ceiling(8.0 * required / shortestOriginal);
 
-            if (Math.Min(size.Width, size.Height) >= required)
-                return size;
-        }
+        var size = codec.GetScaledDimensions(eighths / 8f);
 
-        return full;
+        return size;
     }
 
     private static SKBitmap Decode(SKCodec codec, SKSizeI size)

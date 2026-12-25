@@ -6,9 +6,13 @@
     <ScrollView>
         <VerticalStackLayout Padding="20" Spacing="15">
 
-            <Button
+            <Button WidthRequest="250"
                 Text="Choose Picture"
                 Clicked="OnPictureSelect" />
+
+            <Button WidthRequest="250"
+                Text="Open Folder"
+                Clicked="OnOpenFolder" />
 
         </VerticalStackLayout>
     </ScrollView>
